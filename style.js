@@ -41,12 +41,12 @@
       const n = body.dataset.wa; const url = (isSlot(n) ? "https://wa.me/" : "https://wa.me/" + digits(n)) + "?text=" + encodeURIComponent(message);
       window.open(url, "_blank", "noopener"); return;
     }
-    // Telegram вставляет текст из ссылки сам (?text=); копия в буфере – на случай старого приложения
+    // Telegram и MAX не принимают готовый текст по ссылке: копируем его и открываем чат
     try { await navigator.clipboard.writeText(message); } catch (_) {}
     const note = a.closest("form, .s-contacts")?.parentElement?.querySelector("[data-s-copied]") || document.querySelector("[data-s-copied]");
     if (note) { note.hidden = false; setTimeout(() => (note.hidden = true), 4000); }
     const tg = body.dataset.tg; const user = isSlot(tg) ? "" : String(tg).replace(/^@|https?:\/\/t\.me\//g, "");
-    window.open("https://t.me/" + user + "?text=" + encodeURIComponent(message), "_blank", "noopener");
+    window.open("https://t.me/" + user, "_blank", "noopener");
   });
 
   // неразрывные пробелы: сумма не рвётся переносом
